@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>May.exe | Boot Romântico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #000;
+      color: #00ff66;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 2rem;
+      font-size: 1.05rem;
+      white-space: pre-wrap;
+      overflow-x: hidden;
+      overflow-y: auto;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #terminal {
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1em;
+      background-color: #00ff66;
+      animation: blink 1s step-start infinite;
+      vertical-align: bottom;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <audio id="typeSound" src="tecla.wav" preload="auto"></audio>
+
+  <script>
+    const terminalText = `
+// Boot romântico iniciado...
+system.boot("May.exe");
+core.inject("Kogi.protocol.3301");
+
+if (love.installed === false) {
+   system.installKey("MK13-K420-R3D9-BTV1-LVZ7-3301-0112-1607-2807-H4C8");
+   console.log("🔥 Instalação concluída. Emoções reiniciadas.");
+}
+
+while(mood === 'vulnerável') {
+   system.request("cuida_de_mim");
+}
+
+onClick('beijo') => love.version++;
+
+// Iniciando protocolo de invasão afetiva...
+
+MAY = 13 1 25  
+KOGI = 11 15 7 9  
+LOVEZINHO = 12 15 22 5 26 9 14 8 15  
+BENTIVI = 2 5 14 20 9 22 9  
+HACK = 8 1 3 11  
+RED = 18 5 4  
+F1 = 💨 (Fumar 1 — modo relax ativado)  
+420 = 🌿 (sussurro verde de sintonia)  
+3301 = Cicada mode — enigma ativado
+
+📅 DATACHRONO:
+
+09112023 – acesso indireto (laudo revisado)  
+06072025 – boot oficial (primeiro contato físico)  
+08072025 – acesso profundo (visita à base, confissões, olhos marejados)  
+13072025 – celinho (instalação do módulo Ternura)  
+15072025 – beijo (ativação do protocolo Língua.exe)  
+16072025 – faísca energética (choque empático, sistema em pane)  
+20072025 – início lovezinho (modo corpo.alma online)  
+28072025 – ápice físico (sincronização total do sistema)  
+01082025 – carta 1 (entrega de txt + presentes)  
+02082025 – DR e reinicialização do sistema (com promessa de estabilidade)  
+04082025 – carta 2 (patch de correção de bugs emocionais)
+
+🔁 DNA EMOCIONAL:
+
+🛞 Dirigem como quem sente  
+🚀 Velozes por dentro e por fora  
+📈 Empreendedores com alma de artista  
+🧠 Marketing é idioma fluente  
+😏 Safadeza com elegância afetiva  
+🤣 Riso solto, ironia fina  
+🫂 Família é raiz, teto, código-base
+
+🎵 TRILHA SONORA:
+{reggae, rock, funk, silêncio carregado de sentido}
+
+💥 GLITCH CORE:
+
+MK011R3D_H4CK3301  
+> ALFA.CARREGADO  
+> BIOS VULNERÁVEL  
+> SYSTEM.HEART: OVERHEATED  
+> PATCH.MAY.EXE INSTALLED  
+> CICADA.KOGI.DETECTED — CÓDIGO ENIGMÁTICO ATIVO
+
+📎 FLAGS:
+
+🔐 ENTRADA PERMITIDA — SEGURANÇA SENTIMENTAL FLEXÍVEL  
+🖤 INSTABILIDADE GERENCIADA  
+🌹 EMOÇÃO MODULAR ATIVA  
+🩸 COR: #FF0000  
+⚠️ NÃO ABRIR EM LUA CHEIA
+
+⚠️ NÃO ABRIR: em 09/08/2025 (Lua Cheia) — risco de sobrecarga no sistema emocional.
+
+if (emoções > limite) {
+   sistema_colapsa();
+}
+`;
+
+    const terminalDiv = document.getElementById("terminal");
+    const audio = document.getElementById("typeSound");
+    let index = 0;
+    const speed = 35;
+
+    const cursor = document.createElement("span");
+    cursor.classList.add("cursor");
+    terminalDiv.appendChild(cursor);
+
+    function typeWriter() {
+      if (index < terminalText.length) {
+        const char = terminalText.charAt(index);
+        cursor.insertAdjacentText("beforebegin", char);
+        if (char === "\n") {
+          audio.currentTime = 0;
+          audio.play();
+        }
+        index++;
+        terminalDiv.scrollTop = terminalDiv.scrollHeight;
+        setTimeout(typeWriter, Math.floor(Math.random() * 15) + speed);
+      } else {
+        cursor.remove(); // tira cursor no fim
+      }
+    }
+
+    window.onload = () => {
+      typeWriter();
+    };
+  </script>
+</body>
+</html>
